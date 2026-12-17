@@ -140,7 +140,7 @@ function render(){const y0=window.scrollY;
  '<div class="band"><section id="apropos"><h2>Pourquoi nous choisir ?</h2><p class="sub">La persévérance, c’est notre nom et notre manière de travailler.</p><div class="why"><div><b>Tout en un</b><br>Terrain, construction et matériaux auprès d’un seul interlocuteur.</div><div><b>Fiabilité</b><br>Des engagements tenus et une relation de confiance.</div><div><b>Proximité</b><br>Une équipe à votre écoute, dirigée par M. '+esc(S.manager)+'.</div></div></section></div>'+
  '<section id="contact"><h2>Contact</h2><p class="sub">Parlons de votre projet.</p><div class="grid"><div class="card"><h3>📍 Adresse</h3><p>'+esc(S.address)+'</p></div><div class="card"><h3>📞 Téléphone</h3><p><a href="tel:+'+intl(S.phone)+'">'+esc(S.phone)+'</a><br><a href="https://wa.me/'+intl(S.phone)+'">Écrire sur WhatsApp</a></p></div><div class="card"><h3>👤 Manager</h3><p>'+esc(S.manager)+'</p></div></div></section>'+
  (open?'<section>'+panel()+'</section>':'')+
- '<footer>© 2026 La Persévérance Immobilière SARLU — Immobilier &amp; BTP<br><button data-a="admin">🔒 Espace admin</button></footer>'+ov();
+ '<footer>© 2026 La Persévérance Immobilière SARLU — Immobilier &amp; BTP'+(admin?'<br><button data-a="admin">🔒 Espace admin</button>':'')+'</footer>'+ov();
  window.scrollTo(0,y0);
  if(open)fillF();
  if(open)setTimeout(()=>{const p=document.querySelector('.admin');p&&p.scrollIntoView({block:'center'})},0);
@@ -185,7 +185,7 @@ document.addEventListener('click',async e=>{
 render();
 setInterval(()=>{const b=document.querySelector('.bn');if(!b||b.children.length<2)return;const w=b.clientWidth;b.scrollTo({left:((Math.round(b.scrollLeft/w)+1)%b.children.length)*w,behavior:'smooth'})},4000);
 document.addEventListener('change',e=>{if(e.target.id==='n-cat')fillF();});
-(async()=>{try{const u=window.claude&&await window.claude.use('user');admin=!!(u&&await u.canEdit());if(admin&&view==='gate'){view='';render();}}catch(e){}})();
+(async()=>{try{const u=window.claude&&await window.claude.use('user');admin=!!(u&&await u.canEdit());if(admin){if(view==='gate')view='';render();}}catch(e){}})();
 </script>
 </body>
 </html>
